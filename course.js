@@ -32,7 +32,7 @@ for(const d of units){
 const group=d.ch<7?'صورت‌های مالی':d.ch<15?'بازارها و ابزارهای مالی':d.ch<23?'محاسبات، ریسک و تأمین مالی':d.ch<25?'اقتصاد':d.ch<28?'فقه و اخلاق حرفه‌ای':d.ch===28?'قوانین و مقررات':'جدول‌های مرجع'
 if((el('left').checked&&done(d.k))||!norm(group+name(d.k)+d.title+d.topics.join(' ')).includes(norm(el('query').value)))continue
 if(group!==last){html+='<h3>'+group+'</h3>';last=group}
-html+='<div class="unit">'+check(d.k)+'<a href="'+d.url+'"><span>'+name(d.k)+'</span>'+d.title+'<small>'+fa(d.j)+' تصویر　←</small></a></div>'
+html+='<div class="unit">'+check(d.k)+'<a href="'+d.url+'"><span>'+name(d.k)+'</span>'+d.title+'<small>مطالعه　←</small></a></div>'
 }
 el('rows').innerHTML=html||'در این فیلتر درسی پیدا نشد.'
 }
