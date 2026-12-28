@@ -13,7 +13,7 @@ if(id){
 const keys=id===8?[8,9]:[id>=27&&id<=31?'28-'+(id-26):id===32?29:id>8?id+1:id]
 const rail=document.createElement('div')
 rail.className='rail'
-rail.innerHTML='<a href="index.html#list">فهرست دوره</a>'+(id>1?'<a href="'+(id-1)+'.html">قبلی</a>':'')+keys.map(k=>'<label>'+check(k)+' اتمام '+name(k)+'</label>').join('')+(id<32?'<a href="'+(id+1)+'.html">بعدی ←</a>':'')
+rail.innerHTML='<a href="principles.html#list">فهرست دوره</a>'+(id>1?'<a href="'+(id-1)+'.html">قبلی</a>':'')+keys.map(k=>'<label>'+check(k)+' اتمام '+name(k)+'</label>').join('')+(id<32?'<a href="'+(id+1)+'.html">بعدی ←</a>':'')
 if(id===17)rail.insertAdjacentHTML("beforeend",'<a href="lab.html">کارگاه ریسک</a>');document.body.prepend(rail)
 return
 }
@@ -39,4 +39,3 @@ el('rows').innerHTML=html||'در این فیلتر درسی پیدا نشد.'
 el('query').oninput=el('left').onchange=render
 addEventListener('pageshow',render);addEventListener('storage',render);render()
 })()
-
