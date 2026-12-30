@@ -1,6 +1,7 @@
 'use strict';
 (()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],id=Number(document.body.dataset.lesson),fa=n=>Number(n).toLocaleString('fa-IR'),prefix='codal.selfstudy.1399.',temp=new Map()
+// The fallback map only survives this page load when browser storage is blocked.
 function read(k){try{return localStorage.getItem(prefix+k)}catch{return temp.get(k)}}
 function write(k,v){temp.set(k,v);try{localStorage.setItem(prefix+k,v)}catch{if(!$('#localwarn')){let p=document.createElement('p');p.id='localwarn';p.role='alert';p.textContent='ذخیره‌سازی مرورگر بسته است. برای نگهداری پیشرفت، دسترسی به داده‌های سایت را فعال کن.';document.querySelector('main').prepend(p)}}}
 function sync(){all('[data-mark]').forEach(x=>x.checked=read('done.'+x.dataset.mark)==='1');document.dispatchEvent(new Event('marks'))}
